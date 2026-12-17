@@ -46,6 +46,9 @@ If you prefer not to gather this data yourself, we’re happy to provide a snaps
 📩 Please contact the team at [contact@bgproutes.io](mailto:contact@bgproutes.io) to request this datasets. We typically transfer the compressed database via `scp` or `rsync`.
 Feel free to prepare SSH access on your server in advance to speed up the process.
 
+> [!CAUTION]
+> **The historical DFOH database snapshot is no longer available** due to institutional changes. Please disregard the request and transfer instructions above.
+
 ---
 
 ## 🗃️ Optional: Set Up a PostgreSQL Database
