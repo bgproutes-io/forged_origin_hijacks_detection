@@ -16,6 +16,16 @@ init(autoreset=True)
 from utils.get_paths import GetPath
 
 
+def days_between(earlier, later):
+    """Whole days from earlier to later. Accepts datetime or date (the results database
+    returns DATE values, the file-based path datetimes)."""
+    if isinstance(earlier, datetime):
+        earlier = earlier.date()
+    if isinstance(later, datetime):
+        later = later.date()
+    return (later - earlier).days
+
+
 class NewEdgeFinder:
     def __init__(self, db_dir: str, store_results_in_db: bool, store_results_in_file: bool, max_vps_per_newedge: int, max_workers: int):
         self.db_dir = db_dir
@@ -192,8 +202,8 @@ class NewEdgeFinder:
                     as1 = int(row[0])
                     as2 = int(row[1])
                     if ((as1, as2) not in suspicious_edges and (as2, as1) not in suspicious_edges) \
-                        or ((as1, as2) in suspicious_edges and date.day-suspicious_edges[(as1, as2)].day > 31) \
-                        or ((as2, as1) in suspicious_edges and date.day-suspicious_edges[(as2, as1)].day > 31):
+                        or ((as1, as2) in suspicious_edges and days_between(suspicious_edges[(as1, as2)], date) > 31) \
+                        or ((as2, as1) in suspicious_edges and days_between(suspicious_edges[(as2, as1)], date) > 31):
                         topo_before.add_edge(as1, as2)
                     else:
                         if (as1, as2) in suspicious_edges:
